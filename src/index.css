@@ -1,0 +1,36 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --bg:#F0F2F5; --bg-card:#F0F2F5;
+  --sh-out:8px 8px 18px #d1d5db,-8px -8px 18px #ffffff;
+  --sh-out-sm:4px 4px 10px #d1d5db,-4px -4px 10px #ffffff;
+  --sh-in:inset 5px 5px 12px #d1d5db,inset -5px -5px 12px #ffffff;
+  --text:#1E293B; --text-muted:#64748B; --border:rgba(0,0,0,.06);
+}
+[data-theme="dark"] {
+  --bg:#1A1D2E; --bg-card:#1E2236;
+  --sh-out:8px 8px 18px #101221,-8px -8px 18px #262a42;
+  --sh-out-sm:4px 4px 10px #101221,-4px -4px 10px #262a42;
+  --sh-in:inset 5px 5px 12px #101221,inset -5px -5px 12px #262a42;
+  --text:#E2E8F0; --text-muted:#94A3B8; --border:rgba(255,255,255,.06);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body,#root{height:100%;background:var(--bg);font-family:'Inter','Segoe UI',system-ui,sans-serif;color:var(--text);overflow:hidden;transition:background .4s,color .4s}
+.neu-card{background:var(--bg-card);box-shadow:var(--sh-out);border-radius:20px;transition:box-shadow .3s}
+.neu-card-sm{background:var(--bg-card);box-shadow:var(--sh-out-sm);border-radius:14px}
+.neu-in{background:var(--bg-card);box-shadow:var(--sh-in);border-radius:12px}
+.glass-card{background:var(--bg-card);box-shadow:var(--sh-out);border-radius:20px}
+@keyframes critical-glow{0%,100%{box-shadow:var(--sh-out)}50%{box-shadow:var(--sh-out),0 0 32px rgba(239,68,68,.45)}}
+.critical-pulse{animation:critical-glow 2s ease-in-out infinite}
+.leaflet-container{background:var(--bg)!important;border-radius:16px}
+[data-theme="dark"] .leaflet-tile{filter:brightness(.85) saturate(.7)}
+.leaflet-control-attribution{display:none}
+.leaflet-control-zoom a{background:var(--bg-card)!important;color:var(--text)!important;border:none!important;box-shadow:var(--sh-out-sm)!important}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+.risk-bar-track{background:var(--border);border-radius:99px;overflow:hidden;height:5px}
+.risk-bar-fill{height:100%;border-radius:99px}
+@keyframes skel{0%,100%{opacity:.5}50%{opacity:1}}
+.skel-box{background:var(--border);border-radius:8px;animation:skel 1.6s ease infinite}
